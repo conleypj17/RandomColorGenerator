@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 export default function RandomColor() {
 
@@ -28,6 +28,14 @@ export default function RandomColor() {
         setColor(`rgb(${r}, ${g}, ${b})`);
     }
 
+    useEffect(() => {
+        if (typeOfColor === 'hex') {
+            handleCreateRandomHexColor();
+        } else {
+            handleCreateRandomRGBColor();
+        }
+    }, [typeOfColor]);
+
     return <div style={{
         width: '100vw',
         height: '100vh',
@@ -50,9 +58,12 @@ export default function RandomColor() {
             alignItems: 'center',
             color: '#fff',
             fontSize: '60px',
-            marginTop: '50px'
+            marginTop: '50px',
+            flexDirection: 'column',
+            gap: '20px'
         }}>
-
+            <h3>{typeOfColor === "rgb" ? "RGB Color" : "HEX Color"}</h3>
+            <h1>{color}</h1>
         </div>
 
     </div>
